@@ -1,0 +1,537 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ปิดรับสมัครแล้ว - นักพัฒนาซอฟต์แวร์ (จ้างเหมาบริการ)</title>
+    <!-- นำเข้า Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- นำเข้าฟอนต์ภาษาไทย Anuphan จาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anuphan:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- นำเข้า Font Awesome สำหรับไอคอน -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Anuphan', 'sans-serif'],
+                    },
+                    colors: {
+                        primary: {
+                            50: '#f0f9ff',
+                            100: '#e0f2fe',
+                            200: '#bae6fd',
+                            300: '#7dd3fc',
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                            700: '#0369a1',
+                            800: '#075985',
+                            900: '#0c4a6e',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: scale(0.95); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        .animate-fade-in { animation: fadeIn 0.2s ease-out forwards; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased min-h-screen flex flex-col">
+
+    <!-- แถบนำทางด้านบน (Navbar) -->
+    <header class="bg-white border-b border-slate-200 sticky top-0 z-30 shadow-sm shrink-0">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <div class="flex items-center space-x-3 cursor-pointer" onclick="switchView('applicant')">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-primary-500 to-primary-700 flex items-center justify-center text-white shadow-md">
+                    <i class="fa-solid fa-code text-lg"></i>
+                </div>
+                <div>
+                    <span class="font-bold text-slate-900 text-base sm:text-lg block leading-tight">EILA-Recruitment</span>
+                    <span class="text-xs text-slate-500 block">รับสมัครงานออนไลน์</span>
+                </div>
+            </div>
+            
+            <div id="nav-actions">
+                <button id="btn-open-admin" onclick="openAdminLoginModal()" class="text-xs sm:text-sm font-medium text-slate-600 hover:text-primary-600 bg-slate-100 hover:bg-primary-50 px-3 py-2 rounded-lg transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-user-shield"></i>
+                    <span>สำหรับ Admin</span>
+                </button>
+                <button id="btn-back-applicant" onclick="switchView('applicant')" class="hidden text-xs sm:text-sm font-medium text-primary-600 hover:text-primary-700 bg-primary-50 hover:bg-primary-100 px-3 py-2 rounded-lg transition-colors flex items-center gap-2">
+                    <i class="fa-solid fa-arrow-left"></i>
+                    <span>กลับหน้าหลัก</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- พื้นที่เนื้อหาหลัก -->
+    <main class="flex-grow flex flex-col">
+        
+        <!-- ========================================== -->
+        <!-- ส่วนที่ 1: หน้าประกาศปิดรับสมัคร (One Page) -->
+        <!-- ========================================== -->
+        <div id="applicant-view" class="flex-grow flex items-center justify-center bg-gradient-to-br from-primary-800 via-primary-600 to-sky-500 text-white px-4 py-12 relative overflow-hidden">
+            <!-- Grid Pattern พื้นหลัง -->
+            <div class="absolute inset-0 opacity-10 pointer-events-none">
+                <svg class="h-full w-full" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <pattern id="grid-pattern" width="40" height="40" patternUnits="userSpaceOnUse">
+                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                        </pattern>
+                    </defs>
+                    <rect width="100%" height="100%" fill="url(#grid-pattern)" />
+                </svg>
+            </div>
+
+            <!-- การ์ดเนื้อหาตรงกลางแบบ One Page -->
+            <div class="max-w-3xl w-full bg-white/10 backdrop-blur-md border border-white/20 rounded-3xl p-8 sm:p-12 text-center shadow-2xl relative z-10 animate-fade-in">
+                
+                <!-- ไอคอนสถานะ -->
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white/20 border border-white/30 flex items-center justify-center mx-auto mb-6 shadow-inner">
+                    <i class="fa-solid fa-bullhorn text-3xl sm:text-4xl text-white"></i>
+                </div>
+
+                <!-- Badge ปิดรับสมัคร -->
+                <span class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-rose-500/90 text-white text-xs sm:text-sm font-semibold mb-5 shadow-md border border-rose-400/50">
+                    <i class="fa-solid fa-circle-xmark"></i> ปิดรับสมัครแล้ว
+                </span>
+
+                <!-- ชื่อตำแหน่ง (คงเดิม) -->
+                <h1 class="text-2xl sm:text-4xl font-bold tracking-tight mb-4 leading-snug drop-shadow-sm">
+                    รับสมัครนักพัฒนาซอฟต์แวร์<br class="sm:hidden"> (จ้างเหมาบริการ)
+                </h1>
+
+                <!-- ข้อความขอบคุณ -->
+                <p class="text-primary-50 text-base sm:text-lg max-w-xl mx-auto font-light mb-10 leading-relaxed">
+                    ขอขอบคุณผู้สมัครทุกท่านที่ให้ความสนใจ<br class="hidden sm:inline"> สามารถตรวจสอบรายละเอียดประกาศและรายชื่อผู้มีสิทธิ์สอบปฏิบัติได้ที่ลิงก์ด้านล่าง
+                </p>
+
+                <!-- ปุ่ม 2 ปุ่ม -->
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                    <!-- ปุ่มที่ 1: รายละเอียดประกาศ (อันเดิม) -->
+                    <a id="announcement-link" href="https://eilapsu.short.gy/softdev-info" target="_blank" rel="noopener noreferrer" 
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-white text-primary-700 hover:bg-primary-50 font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
+                        <i class="fa-solid fa-file-pdf text-rose-500 text-lg"></i>
+                        <span>รายละเอียดประกาศ</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-60"></i>
+                    </a>
+
+                    <!-- ปุ่มที่ 2: รายชื่อผู้มีสิทธิ์สอบปฏิบัติ (เปลี่ยนลิงก์ href เป็นลิงก์ PDF ของคุณ) -->
+                    <a id="eligible-list-link" href="https://eilapsu.short.gy/softdev-list" target="_blank" rel="noopener noreferrer" 
+                       class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm sm:text-base px-6 py-3.5 rounded-xl shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all border border-rose-500">
+                        <i class="fa-solid fa-users-viewfinder text-lg"></i>
+                        <span>รายชื่อผู้มีสิทธิ์สอบปฏิบัติ</span>
+                        <i class="fa-solid fa-arrow-up-right-from-square text-xs opacity-80"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========================================== -->
+        <!-- ส่วนที่ 2: หน้าสำหรับเจ้าหน้าที่ (Admin Dashboard) -->
+        <!-- ========================================== -->
+        <div id="admin-view" class="hidden max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6 w-full">
+            
+            <!-- ส่วนหัว Admin และปุ่ม Export -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 bg-white p-6 rounded-2xl shadow-sm border border-slate-200">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-md bg-primary-100 text-primary-700 text-xs font-semibold">Admin Portal</span>
+                        <h1 class="text-xl sm:text-2xl font-bold text-slate-900">ระบบจัดการข้อมูลผู้สมัครงาน</h1>
+                    </div>
+                    <p class="text-sm text-slate-500 mt-1">ตำแหน่ง: นักพัฒนาซอฟต์แวร์ (จ้างเหมาบริการ)</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-3">
+                    <button onclick="fetchApplicantsFromCloud()" class="bg-primary-50 hover:bg-primary-100 text-primary-700 text-sm font-medium px-3.5 py-2.5 rounded-xl transition-colors flex items-center gap-2" title="รีเฟรชข้อมูลล่าสุด">
+                        <i id="refresh-icon" class="fa-solid fa-rotate-right"></i>
+                        <span class="hidden sm:inline">รีเฟรชข้อมูล</span>
+                    </button>
+                    <button onclick="exportToCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-medium px-4 py-2.5 rounded-xl shadow-sm transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-file-csv text-base"></i>
+                        <span>Export ข้อมูลเป็น CSV</span>
+                    </button>
+                    <button onclick="logoutAdmin()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-medium px-4 py-2.5 rounded-xl transition-colors flex items-center gap-2">
+                        <i class="fa-solid fa-right-from-bracket"></i>
+                        <span>ออกจากระบบ</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- การ์ดสรุปสถิติและช่องค้นหา -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex items-center gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-primary-50 text-primary-600 flex items-center justify-center text-xl shrink-0">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm text-slate-500 font-medium">จำนวนผู้สมัครทั้งหมด</p>
+                        <p class="text-2xl font-bold text-slate-900"><span id="total-applicants-count">0</span> <span class="text-sm font-normal text-slate-500">คน</span></p>
+                    </div>
+                </div>
+
+                <div class="md:col-span-2 bg-white p-5 rounded-2xl shadow-sm border border-slate-200 flex flex-col justify-center">
+                    <label for="admin-search" class="text-xs font-medium text-slate-500 mb-1.5">ค้นหารายชื่อผู้สมัคร</label>
+                    <div class="relative">
+                        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </div>
+                        <input type="text" id="admin-search" oninput="renderApplicantsTable()" placeholder="พิมพ์ชื่อ-นามสกุล, เบอร์โทรศัพท์ หรือรหัสอ้างอิง..."
+                            class="w-full pl-10 pr-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-sm text-slate-900 focus:bg-white focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none transition-all">
+                    </div>
+                </div>
+            </div>
+
+            <!-- ตารางรายชื่อผู้สมัคร -->
+            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-slate-50 border-b border-slate-200 text-xs font-semibold text-slate-600 uppercase tracking-wider">
+                                <th class="py-3.5 px-4">วันที่สมัคร</th>
+                                <th class="py-3.5 px-4">รหัสอ้างอิง</th>
+                                <th class="py-3.5 px-4">ชื่อ-นามสกุล</th>
+                                <th class="py-3.5 px-4">ข้อมูลติดต่อ</th>
+                                <th class="py-3.5 px-4 text-left">เอกสาร หลักฐาน และผลงาน</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicants-table-body" class="divide-y divide-slate-100 text-sm">
+                            <!-- แถวข้อมูลจะถูกสร้างด้วย JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- สถานะกำลังโหลดข้อมูล -->
+                <div id="loading-table-state" class="hidden py-12 text-center px-4">
+                    <i class="fa-solid fa-circle-notch fa-spin text-primary-600 text-3xl mb-3"></i>
+                    <p class="text-slate-600 font-medium">กำลังดึงข้อมูลจาก Google Sheets...</p>
+                </div>
+
+                <!-- กรณีไม่มีข้อมูล -->
+                <div id="empty-table-state" class="hidden py-12 text-center px-4">
+                    <div class="w-16 h-16 rounded-full bg-slate-100 text-slate-400 flex items-center justify-center mx-auto mb-3 text-2xl">
+                        <i class="fa-regular fa-folder-open"></i>
+                    </div>
+                    <p class="text-slate-600 font-medium">ไม่พบข้อมูลผู้สมัคร</p>
+                    <p class="text-xs text-slate-400 mt-1">ยังไม่มีผู้ส่งใบสมัคร หรือไม่พบข้อมูลที่ตรงกับคำค้นหา</p>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500 shrink-0">
+        <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2">
+            <p>&copy; 2026 รับสมัครงานออนไลน์ | สำนักการศึกษาและนวัตกรรมการเรียนรู้ มหาวิทยาลัยสงขลานครินทร์</p>
+            <button onclick="openAdminLoginModal()" class="text-slate-400 hover:text-primary-600 transition-colors underline">
+                สำหรับเจ้าหน้าที่ดูแลระบบ
+            </button>
+        </div>
+    </footer>
+
+    <!-- Modals -->
+    <div id="alert-modal" class="hidden fixed inset-0 z-50 bg-slate-900/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-xl animate-fade-in text-center">
+            <div id="alert-icon" class="w-12 h-12 rounded-full bg-rose-100 text-rose-600 flex items-center justify-center mx-auto mb-4 text-xl">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+            </div>
+            <h3 id="alert-title" class="text-lg font-bold text-slate-900 mb-2">แจ้งเตือน</h3>
+            <p id="alert-message" class="text-sm text-slate-600 mb-6">ข้อความแจ้งเตือน</p>
+            <button onclick="closeAlertModal()" class="w-full py-2.5 px-4 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-xl transition-colors">
+                ตกลง
+            </button>
+        </div>
+    </div>
+
+    <div id="admin-login-modal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-2xl max-w-sm w-full p-6 shadow-2xl animate-fade-in">
+            <div class="flex justify-between items-center mb-4">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-lg bg-primary-100 text-primary-600 flex items-center justify-center">
+                        <i class="fa-solid fa-lock"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-slate-900">เข้าสู่ระบบเจ้าหน้าที่</h3>
+                </div>
+                <button onclick="closeAdminLoginModal()" class="text-slate-400 hover:text-slate-600 p-1">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+            
+            <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label for="admin-password" class="block text-sm font-medium text-slate-700 mb-1.5">รหัสผ่านเข้าใช้งาน</label>
+                    <input type="password" id="admin-password" required placeholder="กรอกรหัสผ่านเจ้าหน้าที่"
+                        class="w-full px-4 py-2.5 bg-slate-50 border border-slate-300 rounded-xl text-slate-900 focus:bg-white focus:ring-2 focus:ring-primary-500 focus:border-primary-500 outline-none">
+                    <p id="admin-login-error" class="hidden text-xs text-rose-500 mt-1.5 flex items-center gap-1">
+                        <i class="fa-solid fa-circle-exclamation"></i> รหัสผ่านไม่ถูกต้อง กรุณาลองใหม่อีกครั้ง
+                    </p>
+                </div>
+                <div class="flex gap-2 pt-2">
+                    <button type="button" onclick="closeAdminLoginModal()" class="w-1/2 py-2.5 px-4 bg-slate-100 hover:bg-slate-200 text-slate-700 font-medium rounded-xl transition-colors">
+                        ยกเลิก
+                    </button>
+                    <button type="submit" class="w-1/2 py-2.5 px-4 bg-primary-600 hover:bg-primary-700 text-white font-medium rounded-xl shadow-sm transition-colors">
+                        เข้าสู่ระบบ
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- JavaScript Logic สำหรับ Admin Dashboard -->
+    <script>
+        const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxU9oEM9hCGPylJ4RhtZjQcy6mCfqqKMggdOWTChU8rONbHHcAAVIT7tVScVqCmYw9ARw/exec';
+        const ADMIN_PASS = 'eiladev0258';
+        let applicantsData = [];
+        let isAdminLoggedIn = false;
+
+        // ดึงข้อมูลผู้สมัครจาก Google Sheets ผ่านเทคนิค JSONP
+        function fetchApplicantsFromCloud() {
+            const loadingState = document.getElementById('loading-table-state');
+            const emptyState = document.getElementById('empty-table-state');
+            const tbody = document.getElementById('applicants-table-body');
+            const refreshIcon = document.getElementById('refresh-icon');
+
+            if (GAS_WEB_APP_URL.includes('วาง_WEB_APP_URL')) {
+                emptyState.classList.remove('hidden');
+                showAlert('ยังไม่ได้ตั้งค่า URL', 'กรุณานำ Web App URL จาก Google Apps Script มาใส่ในโค้ดก่อนใช้งาน');
+                return;
+            }
+
+            tbody.innerHTML = '';
+            emptyState.classList.add('hidden');
+            loadingState.classList.remove('hidden');
+            refreshIcon.classList.add('fa-spin');
+
+            const callbackName = 'gasCallback_' + Math.round(100000 * Math.random());
+            const script = document.createElement('script');
+
+            const timeoutId = setTimeout(() => {
+                cleanup();
+                loadingState.classList.add('hidden');
+                refreshIcon.classList.remove('fa-spin');
+                showAlert('เชื่อมต่อหมดเวลา', 'ไม่สามารถดึงข้อมูลได้ กรุณาตรวจสอบสิทธิ์ Web App (Anyone) ใน Apps Script');
+            }, 15000);
+
+            function cleanup() {
+                clearTimeout(timeoutId);
+                delete window[callbackName];
+                if (script.parentNode) script.parentNode.removeChild(script);
+            }
+
+            window[callbackName] = function(data) {
+                cleanup();
+                loadingState.classList.add('hidden');
+                refreshIcon.classList.remove('fa-spin');
+
+                if (data && data.status === 'error') {
+                    showAlert('เกิดข้อผิดพลาดจากฐานข้อมูล', data.message);
+                    return;
+                }
+
+                applicantsData = Array.isArray(data) ? data : [];
+                renderApplicantsTable();
+            };
+
+            script.onerror = function() {
+                cleanup();
+                loadingState.classList.add('hidden');
+                refreshIcon.classList.remove('fa-spin');
+                showAlert('ดึงข้อมูลไม่สำเร็จ', 'ไม่สามารถเชื่อมต่อ Google Apps Script ได้ กรุณาตรวจสอบว่าได้กด Deploy > New version แล้ว');
+            };
+
+            script.src = `${GAS_WEB_APP_URL}?callback=${callbackName}&t=${new Date().getTime()}`;
+            document.body.appendChild(script);
+        }
+
+        function showAlert(title, message) {
+            document.getElementById('alert-title').textContent = title;
+            document.getElementById('alert-message').textContent = message;
+            document.getElementById('alert-modal').classList.remove('hidden');
+        }
+
+        function closeAlertModal() {
+            document.getElementById('alert-modal').classList.add('hidden');
+        }
+
+        function openAdminLoginModal() {
+            if (isAdminLoggedIn) {
+                switchView('admin');
+                return;
+            }
+            document.getElementById('admin-password').value = '';
+            document.getElementById('admin-login-error').classList.add('hidden');
+            document.getElementById('admin-login-modal').classList.remove('hidden');
+            setTimeout(() => document.getElementById('admin-password').focus(), 100);
+        }
+
+        function closeAdminLoginModal() {
+            document.getElementById('admin-login-modal').classList.add('hidden');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const pass = document.getElementById('admin-password').value;
+            if (pass === ADMIN_PASS) {
+                isAdminLoggedIn = true;
+                closeAdminLoginModal();
+                switchView('admin');
+            } else {
+                document.getElementById('admin-login-error').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            isAdminLoggedIn = false;
+            switchView('applicant');
+        }
+
+        function switchView(viewName) {
+            const applicantView = document.getElementById('applicant-view');
+            const adminView = document.getElementById('admin-view');
+            const btnOpenAdmin = document.getElementById('btn-open-admin');
+            const btnBackApplicant = document.getElementById('btn-back-applicant');
+
+            if (viewName === 'admin') {
+                applicantView.classList.add('hidden');
+                adminView.classList.remove('hidden');
+                btnOpenAdmin.classList.add('hidden');
+                btnBackApplicant.classList.remove('hidden');
+                fetchApplicantsFromCloud();
+            } else {
+                adminView.classList.add('hidden');
+                applicantView.classList.remove('hidden');
+                btnBackApplicant.classList.add('hidden');
+                btnOpenAdmin.classList.remove('hidden');
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderApplicantsTable() {
+            const tbody = document.getElementById('applicants-table-body');
+            const emptyState = document.getElementById('empty-table-state');
+            const countEl = document.getElementById('total-applicants-count');
+            const searchQuery = document.getElementById('admin-search').value.toLowerCase().trim();
+
+            countEl.textContent = applicantsData.length;
+
+            const filtered = applicantsData.filter(app => {
+                return String(app.fullName).toLowerCase().includes(searchQuery) ||
+                       String(app.phone).includes(searchQuery) ||
+                       String(app.id).toLowerCase().includes(searchQuery);
+            });
+
+            tbody.innerHTML = '';
+
+            if (filtered.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+
+            filtered.forEach(app => {
+                const portfolioBtn = app.portfolioUrl 
+                    ? `<a href="${escapeHTML(String(app.portfolioUrl))}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">
+                           <i class="fa-solid fa-link"></i> ลิงก์ผลงาน
+                       </a>`
+                    : '';
+
+                const tr = document.createElement('tr');
+                tr.className = 'hover:bg-slate-50/80 transition-colors';
+                tr.innerHTML = `
+                    <td class="py-3.5 px-4 text-slate-600 whitespace-nowrap text-xs sm:text-sm">
+                        ${escapeHTML(String(app.appliedDate))}
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-md text-xs font-semibold bg-primary-50 text-primary-700 border border-primary-200">
+                            ${escapeHTML(String(app.id))}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 font-medium text-slate-900 whitespace-nowrap">
+                        ${escapeHTML(String(app.fullName))}
+                    </td>
+                    <td class="py-3.5 px-4 text-slate-600 text-xs sm:text-sm whitespace-nowrap">
+                        <div class="flex flex-col space-y-0.5">
+                            <span><i class="fa-regular fa-envelope text-slate-400 mr-1.5"></i>${escapeHTML(String(app.email))}</span>
+                            <span><i class="fa-solid fa-phone text-slate-400 mr-1.5"></i>${escapeHTML(String(app.phone))}</span>
+                        </div>
+                    </td>
+                    <td class="py-3.5 px-4 whitespace-nowrap">
+                        <div class="flex flex-nowrap items-center justify-start gap-1.5">
+                            <a href="${app.resumeUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 text-xs font-medium text-primary-700 bg-primary-50 hover:bg-primary-100 border border-primary-200 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">
+                                <i class="fa-brands fa-google-drive"></i> เปิดดู Resume
+                            </a>
+                            <a href="${app.docsUrl}" target="_blank" rel="noopener noreferrer" class="px-2.5 py-1.5 text-xs font-medium text-amber-700 bg-amber-50 hover:bg-amber-100 border border-amber-200 rounded-lg transition-colors inline-flex items-center gap-1.5 whitespace-nowrap">
+                                <i class="fa-brands fa-google-drive"></i> เปิดดูหลักฐานรวม
+                            </a>
+                            ${portfolioBtn}
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function exportToCSV() {
+            if (applicantsData.length === 0) {
+                showAlert('ไม่มีข้อมูล', 'ยังไม่มีข้อมูลผู้สมัครสำหรับส่งออกเป็นไฟล์ CSV');
+                return;
+            }
+
+            const headers = ['วันที่สมัคร', 'รหัสอ้างอิง (Reference ID)', 'ชื่อ-นามสกุล', 'อีเมล', 'เบอร์โทรศัพท์', 'ลิงก์ Resume (Google Drive)', 'ลิงก์เอกสารหลักฐานรวม (Google Drive)', 'ลิงก์ผลงานเพิ่มเติม'];
+            
+            const rows = applicantsData.map(app => [
+                `"${app.appliedDate}"`,
+                `"${app.id}"`,
+                `"${String(app.fullName).replace(/"/g, '""')}"`,
+                `"${app.email}"`,
+                `"${app.phone}"`,
+                `"${app.resumeUrl}"`,
+                `"${app.docsUrl}"`,
+                `"${app.portfolioUrl || '-'}"`
+            ]);
+
+            const csvContent = [headers.join(','), ...rows.map(r => r.join(','))].join('\n');
+            const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            const today = new Date().toISOString().slice(0, 10);
+            a.href = url;
+            a.download = `รายชื่อผู้สมัคร_นักพัฒนาซอฟต์แวร์_${today}.csv`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+        }
+
+        function escapeHTML(str) {
+            return str.replace(/[&<>'"]/g, 
+                tag => ({
+                    '&': '&amp;',
+                    '<': '&lt;',
+                    '>': '&gt;',
+                    "'": '&#39;',
+                    '"': '&quot;'
+                }[tag])
+            );
+        }
+    </script>
+</body>
+</html>
